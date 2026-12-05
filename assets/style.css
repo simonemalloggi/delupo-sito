@@ -252,6 +252,10 @@ footer{padding:4rem 0 7rem;color:var(--muted);font-size:.9rem}
   .mobile-bar{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;position:fixed;left:.8rem;right:.8rem;bottom:.8rem;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);padding:.5rem;border-radius:999px;box-shadow:0 10px 30px -10px rgba(14,42,71,.4)}
   .mobile-bar .btn{justify-content:center;padding:.85rem}
 }
+/* Hero a dissolvenza */
+.hero-slides{position:relative}
+.hero-slides img{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease-in-out}
+.hero-slides img.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
 /* ===== Pagine interne ===== */

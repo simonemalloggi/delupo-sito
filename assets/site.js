@@ -25,6 +25,11 @@ const lb=document.getElementById('lb');
 document.querySelectorAll('.gallery figure').forEach(f=>f.addEventListener('click',()=>{lb.querySelector('img').src=f.querySelector('img').src;lb.classList.add('open')}));
 lb&&lb.addEventListener('click',()=>lb.classList.remove('open'));
 addEventListener('keydown',e=>{if(e.key==='Escape')lb&&lb.classList.remove('open')});
+const sl=[...document.querySelectorAll('.hero-slides img')];
+if(sl.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  let i=0;const next=()=>{sl[i].classList.remove('on');i=(i+1)%sl.length;sl[i].classList.add('on');setTimeout(next,+sl[i].dataset.hold||5000)};
+  setTimeout(next,+sl[0].dataset.hold||5000);
+}
 const form=document.getElementById('form');
 form&&form.addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block'});
 })();
